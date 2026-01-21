@@ -1,7 +1,8 @@
+import os
 import discord
 from discord.ext import commands
 
-TOKEN = 'MTQ1ODA3NTUwMTYyMDEwNTM1Mw.GF62HV.IhBgbcdVceAOAyzp6wcwUS_41KjtKh8lxS8iqs'
+TOKEN = os.environ.get('TOKEN') 
 VOICE_CHANNEL_ID = 1427695962310053938
 
 intents = discord.Intents.default()
@@ -10,7 +11,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 
 @bot.event
 async def on_ready():
-    print(f'Бот {bot.user} на связи, выдвигаюсь в канал...')
+    print(f'Бот {bot.user} на связи...')
     channel = bot.get_channel(VOICE_CHANNEL_ID)
     if channel:
         try:
